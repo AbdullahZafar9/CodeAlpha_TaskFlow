@@ -5,7 +5,8 @@ Record at 1440×900 (or 1920×1080). Keep the cursor deliberate; the point is th
 ## 0:00 — 0:20 Intro
 
 > "This is TaskFlow, a collaborative project management tool I built for the CodeAlpha Full Stack
-> Development internship. It's a Next.js 16 app with PostgreSQL, Prisma and Supabase Realtime."
+> Development internship. It's a Next.js 16 app with PostgreSQL, Prisma and Supabase Realtime, and
+> it's deployed at codealpha-taskflow-alpha.vercel.app."
 
 Show the landing page, then click **Get started** (or sign in with the demo account).
 
@@ -57,3 +58,4 @@ Show the landing page, then click **Get started** (or sign in with the demo acco
 - [ ] Second window already signed in as `sara@taskflow.app`
 - [ ] Notifications cleared so the board looks tidy
 - [ ] Repo link in the description
+- [ ] Live URL in the description: https://codealpha-taskflow-alpha.vercel.app

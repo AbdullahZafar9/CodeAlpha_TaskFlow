@@ -6,9 +6,9 @@ sync between open browsers.
 
 Built for **Task 3 — Project Management Tool** of the CodeAlpha Full Stack Development Internship.
 
-- **Live app:** _add Vercel URL_
+- **Live app:** https://codealpha-taskflow-alpha.vercel.app
 - **Demo login:** `demo@taskflow.app` / `demo12345`
-- **Repo:** `CodeAlpha_TaskFlow`
+- **Repo:** https://github.com/AbdullahZafar9/CodeAlpha_TaskFlow
 
 ## Screenshots
 
