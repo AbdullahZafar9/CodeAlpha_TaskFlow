@@ -125,8 +125,20 @@ npm run dev
 Open http://localhost:3000 and sign in with `demo@taskflow.app` / `demo12345`, or create a new
 account (it comes with a starter board).
 
-## Scripts
+### 6. Deploy (Vercel)
 
+1. Import the GitHub repo in Vercel and add the same five environment variables.
+2. Set the **function region to match the database** (`syd1` for a Sydney Supabase project).
+   Server-side queries then run next to Postgres instead of across an ocean.
+3. In the hosted environment use `connection_limit=1` in `DATABASE_URL`
+   (`...?pgbouncer=true&connection_limit=1&pool_timeout=20`). Serverless functions each open their
+   own pool, and Supavisor's per-project pool is 15 connections; queries are local there, so a
+   single connection per function is plenty. Locally, a higher limit keeps parallel dashboard
+   queries from queueing.
+4. Redeploy after setting env vars. Then open the deployed URL and check the board shows **Live**.
+
+
+## Scripts
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the dev server (Turbopack) |
