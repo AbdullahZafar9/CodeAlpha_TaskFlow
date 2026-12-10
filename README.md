@@ -10,6 +10,16 @@ Built for **Task 3 — Project Management Tool** of the CodeAlpha Full Stack Dev
 - **Demo login:** `demo@taskflow.app` / `demo12345`
 - **Repo:** `CodeAlpha_TaskFlow`
 
+## Screenshots
+
+| Board | Dashboard |
+| --- | --- |
+| ![Kanban board](docs/screenshots/04-board.jpeg) | ![Dashboard](docs/screenshots/02-dashboard.jpeg) |
+
+| Workspace | Landing page |
+| --- | --- |
+| ![Workspace](docs/screenshots/03-workspace.jpeg) | ![Landing page](docs/screenshots/01-landing.jpeg) |
+
 ---
 
 ## Features
