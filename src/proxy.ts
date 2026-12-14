@@ -3,20 +3,28 @@ import type { NextRequest } from "next/server";
 
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/jwt";
 
-const PUBLIC_PATHS = ["/", "/login", "/register"];
+const PROTECTED_PATHS = ["/dashboard", "/w"];
 const PUBLIC_API = ["/api/auth/login", "/api/auth/register", "/api/auth/logout"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get(SESSION_COOKIE)?.value;
-  const session = token ? await verifySessionToken(token) : null;
+  const isApi = pathname.startsWith("/api/");
+  const isProtected = PROTECTED_PATHS.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
 
-  if (PUBLIC_PATHS.includes(pathname) || PUBLIC_API.some((path) => pathname.startsWith(path))) {
+  // The landing page, auth pages and unknown URLs render normally (404 where
+  // nothing matches) instead of bouncing guests to the login form.
+  if (!isApi && !isProtected) return NextResponse.next();
+  if (isApi && PUBLIC_API.some((path) => pathname.startsWith(path))) {
     return NextResponse.next();
   }
 
+  const token = request.cookies.get(SESSION_COOKIE)?.value;
+  const session = token ? await verifySessionToken(token) : null;
+
   if (!session) {
-    if (pathname.startsWith("/api/")) {
+    if (isApi) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const loginUrl = new URL("/login", request.url);
